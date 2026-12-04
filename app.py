@@ -294,9 +294,7 @@ with tab3:
     if k > 0 and (R/160) > 0.5*np.sqrt(D/k):
         st.warning('La longitud de penetración es pequeña respecto a la malla de 160 capas: en estos parámetros extremos, conviene refinar la discretización para obtener resultados cuantitativos precisos.')
     st.plotly_chart(curvas_temporales(res), use_container_width=True)
-    with st.expander('▶ Ver animación de la penetración (controles de reproducción)'):
-        st.plotly_chart(animacion_concentracion(res),use_container_width=True)
-        st.caption('Los fotogramas se calculan con el mismo modelo que las demás gráficas. La reproducción se controla dentro de la figura.')
+   
 
     csv_radial = pd.DataFrame({'radio_um':res.radios,'concentracion_relativa':res.valores[:,idx]}).to_csv(index=False).encode('utf-8-sig')
     csv_temporal = pd.DataFrame({'tiempo_min':res.tiempos/60,
