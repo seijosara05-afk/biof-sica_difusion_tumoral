@@ -309,7 +309,7 @@ with tab3:
 # ===== 04 =====
 with tab4:
     st.header('04 — ¿Qué hemos descubierto?')
-    st.markdown('Tres experimentos numéricos: **en cada uno variamos solo un parámetro**, manteniendo los demás y el instante final constantes. El botón del laboratorio permite explorar más casos.')
+    st.markdown('Cuatro experimentos numéricos: **en A, B y C variamos un parámetro cada vez**. En D modificamos simultáneamente D y k para conservar φ y estudiar la evolución temporal.')
     tf = st.slider('Tiempo de comparación (min)', 15, 480, 120, 15, key='tiempo_comparacion')
     def mostrar_casos(casos_param):
         lista=[]; filas=[]
@@ -328,7 +328,7 @@ with tab4:
         st.dataframe(pd.DataFrame(filas),hide_index=True,use_container_width=True)
         return filas
 
-    a,b,c=st.tabs(['A · Cambiar la difusión','B · Cambiar la captación','C · Cambiar el radio'])
+    a,b,c,d=st.tabs(['A · Cambiar la difusión','B · Cambiar la captación','C · Cambiar el radio','D · Régimen estacionario'])
     with a:
         st.markdown('**Hipótesis.** A igualdad de geometría y captación, aumentar $D$ favorece la penetración de moléculas libres.')
         aa=mostrar_casos([('D/4',D/4,k,R),('D (referencia)',D,k,R),('4D',4*D,k,R)])
@@ -345,11 +345,88 @@ with tab4:
         st.markdown(f'**Resultado numérico:** al pasar de R/2 a 1,5R, la concentración media libre cambia de **{cc[0]["C media (% Cₛ)"]:.2f} %** a **{cc[2]["C media (% Cₛ)"]:.2f} %**.')
         st.caption('Se utiliza r/R para superponer perfiles de esferoides con distintos radios.')
 
+    with d:
+        import plotly.graph_objects as go
+        from graficos import formatear, COLORS
+
+        st.subheader('Experimento D — Misma distribución estacionaria, distinta evolución temporal')
+        st.markdown(r'''
+        **Hipótesis.** Dos sistemas pueden alcanzar la misma distribución estacionaria
+        de fármaco libre y, sin embargo, tardar tiempos diferentes en aproximarse a ella.
+
+        Comparamos el **sistema A**, con los parámetros $D$ y $k$ de la barra lateral,
+        y el **sistema B**, en el que cuadruplicamos simultáneamente ambos parámetros.
+        Mantenemos el mismo radio $R$, la misma condición inicial y la misma
+        concentración superficial $C_s$.
+        ''')
+        st.latex(r'\phi_A=R\sqrt{\frac{k}{D}}=R\sqrt{\frac{4k}{4D}}=\phi_B')
+        st.markdown(r'''
+        El cociente $k/D$ no cambia, por lo que ambos sistemas comparten el mismo
+        perfil estacionario normalizado. Sin embargo, en B tanto la difusión
+        como la retirada evolucionan en una escala temporal cuatro veces menor.
+        ''')
+        st.latex(r'\frac{C_B(r,t)}{C_s}=\frac{C_A(r,4t)}{C_s}')
+
+        # Los dos sistemas se resuelven con el mismo modelo de volúmenes finitos.
+        # Se utiliza el tiempo de comparación de la pestaña 04.
+        tiempos_d = np.unique(np.r_[np.linspace(0., tf*60., 401),
+                                    np.geomspace(0.1, tf*60., 200)])
+        sistema_a_d = simular(D, k, R, tiempos_d, n=160)
+        sistema_b_d = simular(4*D, 4*k, R, tiempos_d, n=160)
+        centro_est_d = float(perfil_estacionario_analitico(
+            np.array([0.]), D, k, R)[0])
+
+        st.markdown(f'**Sistema A:** D = {D:g} µm²/s; k = {k:.4g} s⁻¹.  \n'
+                    f'**Sistema B:** D = {4*D:g} µm²/s; k = {4*k:.4g} s⁻¹.  \n'
+                    f'**Parámetros comunes:** R = {R} µm; φ = {sistema_a_d.phi:.3f}.')
+        st.latex(r'\frac{C_\infty(0)}{C_s}=\frac{\phi}{\sinh\phi}'
+                 r'\quad (\phi=0:\ \mathrm{límite}=1)')
+        st.markdown(f'Concentración central estacionaria común: '
+                    f'**{100*centro_est_d:.4g} % de Cₛ**.')
+
+        fig_d = go.Figure()
+        for salida_d, nombre_d, color_d in [
+            (sistema_a_d, 'Sistema A (D, k)', COLORS[0]),
+            (sistema_b_d, 'Sistema B (4D, 4k)', COLORS[1])
+        ]:
+            fig_d.add_trace(go.Scatter(
+                x=salida_d.tiempos/60., y=salida_d.centro,
+                mode='lines', name=nombre_d,
+                line=dict(color=color_d, width=3),
+                hovertemplate='t=%{x:.2f} min<br>C(0,t)/Cₛ=%{y:.5g}<extra></extra>'))
+        fig_d.add_trace(go.Scatter(
+            x=[0., tf], y=[centro_est_d, centro_est_d],
+            mode='lines', name='Estacionario analítico común',
+            line=dict(color=COLORS[2], width=2, dash='dash')))
+        fig_d.update_layout(title='Evolución temporal de la concentración central',
+                            xaxis_title='Tiempo (min)',
+                            yaxis_title='Concentración central C(0,t)/Cₛ')
+        fig_d.update_yaxes(rangemode='tozero')
+        st.plotly_chart(formatear(fig_d, 420), use_container_width=True,
+                        key='exp_d_centro')
+        st.caption('Las curvas se calculan con 160 capas esféricas: el centro se '
+                   'aproxima mediante la primera capa, situada en r = Δr/2. '
+                   'La línea discontinua es la solución analítica en r = 0. '
+                   'Puede haber pequeñas diferencias por discretización espacial. '
+                   'Si el tiempo de comparación es corto, las curvas pueden no '
+                   'haber alcanzado todavía el régimen estacionario.')
+        st.markdown(r'''
+        **Interpretación física.** Ambos sistemas parten de concentración central nula.
+        El sistema B recorre la misma evolución que A en una cuarta parte del tiempo.
+        Ambos tienden a la misma concentración central estacionaria, aunque pueden
+        presentar concentraciones distintas en un mismo instante.
+        ''')
+        st.info('Una misma distribución estacionaria no implica una misma evolución '
+                'temporal. Por eso es necesario resolver la ecuación completa '
+                'dependiente del tiempo, y no solo su solución estacionaria.')
+
     st.markdown('### Lectura física de los resultados')
     st.markdown(r'''
     Las tres comparaciones muestran que el reparto espacial depende tanto de la **velocidad
     difusiva** como de la **cinética de retirada** y de la **longitud que debe recorrerse**.
     El grupo $\phi=R\sqrt{k/D}$ reúne esas tres dependencias en una sola magnitud.
+    El experimento D muestra que conservar $\phi$ mantiene el perfil estacionario
+    normalizado, pero no necesariamente la evolución temporal.
     Conviene evitar la interpretación simplista «más captación = más fármaco en todo el tumor»:
     el modelo representa la **fracción libre**, que puede disminuir en el interior al
     elevar $k$. Tampoco podemos concluir que esa captación implique una mayor eficacia.
