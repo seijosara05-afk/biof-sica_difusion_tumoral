@@ -323,7 +323,7 @@ with tab4:
                 'Volumen ≥10% (%)':round(porcentaje_volumen_superior_umbral(
                     salida.radios,salida.valores[:,-1],rr),1)
             })
-                figura = comparar_perfiles(lista, tf)
+        figura = comparar_perfiles(lista, tf)
         figura.update_layout(title_text="", margin=dict(t=55))
         figura.update_layout(legend=dict(x=0, y=1.02, xanchor="left", yanchor="bottom"))
         st.plotly_chart(figura, use_container_width=True)
