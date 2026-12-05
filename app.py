@@ -40,6 +40,38 @@ st.markdown('''
   div[data-testid="stMetricLabel"]{color:#486275}
   .stTabs [data-baseweb="tab"] {font-weight:700; padding-left:10px; padding-right:10px}
   a {color:#087A87}
+
+/* Barra lateral de parámetros */
+[data-testid="stSidebar"] {
+    background-color: #374151 !important;
+}
+
+/* Títulos y textos de la barra lateral */
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3,
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p,
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
+    color: #F9FAFB !important;
+}
+
+/* Recuadros de indicadores numéricos */
+div[data-testid="stMetric"] {
+    background-color: #374151 !important;
+    border: 1px solid #4B5563 !important;
+    padding: 16px;
+    border-radius: 14px;
+}
+
+/* Textos dentro de los indicadores */
+div[data-testid="stMetric"] [data-testid="stMetricLabel"],
+div[data-testid="stMetric"] [data-testid="stMetricLabel"] *,
+div[data-testid="stMetric"] [data-testid="stMetricValue"],
+div[data-testid="stMetric"] [data-testid="stMetricValue"] * {
+    color: #F9FAFB !important;
+}
+
 </style>
 ''', unsafe_allow_html=True)
 
@@ -459,5 +491,3 @@ with tab6:
     sin introducir datos experimentales inventados.
     ''')
 
-st.divider()
-st.caption('Biofísica · Simulación educativa · Concentraciones normalizadas · Python / NumPy / SciPy / Plotly / Streamlit')
