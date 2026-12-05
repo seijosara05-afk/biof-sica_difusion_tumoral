@@ -72,6 +72,27 @@ div[data-testid="stMetric"] [data-testid="stMetricValue"] * {
     color: #F9FAFB !important;
 }
 
+/* Botones de la barra lateral */
+[data-testid="stSidebar"] .stButton button {
+    background-color: #FFFFFF !important;
+    border: 1px solid #D1D5DB !important;
+    border-radius: 10px !important;
+}
+
+/* Texto oscuro dentro de los botones */
+[data-testid="stSidebar"] .stButton button p,
+[data-testid="stSidebar"] .stButton button span {
+    color: #374151 !important;
+    font-weight: 600 !important;
+}
+
+/* Efecto al pasar el ratón */
+[data-testid="stSidebar"] .stButton button:hover {
+    background-color: #E5E7EB !important;
+    border-color: #9CA3AF !important;
+}
+
+
 </style>
 ''', unsafe_allow_html=True)
 
