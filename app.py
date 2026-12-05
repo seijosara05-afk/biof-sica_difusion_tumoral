@@ -323,24 +323,42 @@ with tab4:
                 'Volumen ≥10% (%)':round(porcentaje_volumen_superior_umbral(
                     salida.radios,salida.valores[:,-1],rr),1)
             })
-        st.plotly_chart(comparar_perfiles(lista,tf),use_container_width=True)
+                figura = comparar_perfiles(lista, tf)
+        figura.update_layout(title_text="", margin=dict(t=55))
+        figura.update_layout(legend=dict(x=0, y=1.02, xanchor="left", yanchor="bottom"))
+        st.plotly_chart(figura, use_container_width=True)
         st.dataframe(pd.DataFrame(filas),hide_index=True,use_container_width=True)
         return filas
 
     a,b,c,d=st.tabs(['A · Cambiar la difusión','B · Cambiar la captación','C · Cambiar el radio','D · Régimen estacionario'])
     with a:
         st.markdown('**Hipótesis.** A igualdad de geometría y captación, aumentar $D$ favorece la penetración de moléculas libres.')
-        aa=mostrar_casos([('D/4',D/4,k,R),('D (referencia)',D,k,R),('4D',4*D,k,R)])
+                st.subheader(f'Penetración al variar la difusión · {tf} min')
+        aa = mostrar_casos([
+            ('D/4', D/4, k, R),
+            ('D (referencia)', D, k, R),
+            ('4D', 4*D, k, R),
+        ])
         st.markdown(f'**Resultado numérico:** al comparar D/4 y 4D, la fracción de volumen por encima del 10 % superficial cambia de **{aa[0]["Volumen ≥10% (%)"]:.1f} %** a **{aa[2]["Volumen ≥10% (%)"]:.1f} %**.')
         st.caption('Comparación a tiempo fijo. La magnitud del efecto depende de si el régimen es transitorio o estacionario.')
     with b:
         st.markdown('**Hipótesis.** Una retirada rápida de moléculas libres reduce su capacidad de alcanzar las regiones interiores.')
-        bb=mostrar_casos([('Sin retirada (k=0)',D,0.,R),('k (referencia)',D,k,R),('4k',D,4*k,R)])
+                st.subheader(f'Penetración al variar la captación · {tf} min')
+        bb = mostrar_casos([
+            ('Sin retirada (k=0)', D, 0., R),
+            ('k (referencia)', D, k, R),
+            ('4k', D, 4*k, R),
+        ])
         st.markdown(f'**Resultado numérico:** la concentración media libre es **{bb[0]["C media (% Cₛ)"]:.2f} %** sin captación, frente a **{bb[2]["C media (% Cₛ)"]:.2f} %** para 4k.')
         st.caption('El término -kC representa una desaparición efectiva de sustancia libre; no permite deducir qué fracción queda unida a las células.')
     with c:
         st.markdown('**Hipótesis.** Aumentar la distancia hasta el centro dificulta su abastecimiento en el mismo tiempo de exposición.')
-        cc=mostrar_casos([('R/2',D,k,R/2),('R (referencia)',D,k,R),('1,5R',D,k,R*1.5)])
+                st.subheader(f'Penetración al variar el radio · {tf} min')
+        cc = mostrar_casos([
+            ('R/2', D, k, R/2),
+            ('R (referencia)', D, k, R),
+            ('1,5R', D, k, R*1.5),
+        ])
         st.markdown(f'**Resultado numérico:** al pasar de R/2 a 1,5R, la concentración media libre cambia de **{cc[0]["C media (% Cₛ)"]:.2f} %** a **{cc[2]["C media (% Cₛ)"]:.2f} %**.')
         st.caption('Se utiliza r/R para superponer perfiles de esferoides con distintos radios.')
 
