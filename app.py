@@ -171,18 +171,7 @@ with tab1:
     característico de retirada $t_k=1/k$ (cuando $k>0$) y la longitud
     $\ell=\sqrt{D/k}$. Esta última nos indica cuánto puede penetrar
     característicamente la concentración libre antes de disminuir de forma
-    apreciable por captación. ¿Es esa longitud suficiente para que el fármaco llegue en cantidad apreciable
-    al centro? Para responder, comparamos la distancia desde la superficie hasta
-    el centro, $R$, con la longitud característica de penetración, $\ell$.
-    Su cociente define el **parámetro adimensional $\phi$**:
-
-    $$\phi=\frac{R}{\ell}=R\sqrt{\frac{k}{D}}.$$
-
-    Si $\phi$ es pequeño, la difusión puede abastecer el centro y, a largo plazo,
-    la concentración allí se aproxima a la superficial. Si $\phi$ es grande,
-    la retirada de fármaco libre durante el transporte mantiene la concentración
-    central muy por debajo de la superficial. Para $k=0$, se obtiene $\phi=0$.
-    """)
+    apreciable por captación.""")
     t_d = R**2 / D
     t_k = float('inf') if k == 0 else 1 / k
     escala1,escala2,escala3=st.columns(3)
