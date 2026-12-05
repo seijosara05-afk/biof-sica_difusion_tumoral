@@ -343,7 +343,7 @@ with tab4:
         st.caption('Comparación a tiempo fijo. La magnitud del efecto depende de si el régimen es transitorio o estacionario.')
     with b:
         st.markdown('**Hipótesis.** Una retirada rápida de moléculas libres reduce su capacidad de alcanzar las regiones interiores.')
-                st.subheader(f'Penetración al variar la captación · {tf} min')
+        st.subheader(f'Penetración al variar la captación · {tf} min')
         bb = mostrar_casos([
             ('Sin retirada (k=0)', D, 0., R),
             ('k (referencia)', D, k, R),
@@ -353,7 +353,7 @@ with tab4:
         st.caption('El término -kC representa una desaparición efectiva de sustancia libre; no permite deducir qué fracción queda unida a las células.')
     with c:
         st.markdown('**Hipótesis.** Aumentar la distancia hasta el centro dificulta su abastecimiento en el mismo tiempo de exposición.')
-                st.subheader(f'Penetración al variar el radio · {tf} min')
+        st.subheader(f'Penetración al variar el radio · {tf} min')
         cc = mostrar_casos([
             ('R/2', D, k, R/2),
             ('R (referencia)', D, k, R),
