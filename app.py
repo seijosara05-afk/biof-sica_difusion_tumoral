@@ -647,4 +647,4 @@ with tab6:
     ''')
 
 st.divider()
-st.caption('Biofísica · Simulación educativa · Concentraciones normalizadas · Python / NumPy / SciPy / Plotly / Streamlit')
+
