@@ -308,7 +308,7 @@ with tab3:
 # ===== 04 =====
 with tab4:
     st.header('04 — ¿Qué hemos descubierto?')
-    st.markdown('Cuatro experimentos numéricos: **en A, B y C variamos un parámetro cada vez**. En D modificamos simultáneamente D y k para conservar φ y estudiar la evolución temporal.')
+    st.markdown('Cuatro experimentos numéricos: **en A, B y C variamos un parámetro cada vez**. En D modificamos simultáneamente $D$ y $k$ para conservar $φ$ y estudiar la evolución temporal.')
     tf = st.slider('Tiempo de comparación (min)', 15, 480, 120, 15, key='tiempo_comparacion')
     def mostrar_casos(casos_param):
         lista=[]; filas=[]
