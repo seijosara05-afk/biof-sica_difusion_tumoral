@@ -333,7 +333,7 @@ with tab4:
     a,b,c,d=st.tabs(['A · Cambiar la difusión','B · Cambiar la captación','C · Cambiar el radio','D · Régimen estacionario'])
     with a:
         st.markdown('**Hipótesis.** A igualdad de geometría y captación, aumentar $D$ favorece la penetración de moléculas libres.')
-                st.subheader(f'Penetración al variar la difusión · {tf} min')
+        st.subheader(f'Penetración al variar la difusión · {tf} min')
         aa = mostrar_casos([
             ('D/4', D/4, k, R),
             ('D (referencia)', D, k, R),
