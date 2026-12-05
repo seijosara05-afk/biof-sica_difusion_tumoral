@@ -186,7 +186,7 @@ with tab1:
     if k == 0:
         st.success('**Con estos valores:** no hay retirada de sustancia libre. Si mantenemos el suministro exterior el tiempo suficiente, la concentración tenderá a uniformizarse en todo el esferoide.')
     elif phi < 1:
-        st.info(f'**Con estos valores, φ = {phi:.2f}(en 02 se explica qué es φ):** la longitud característica de penetración ({ell:.1f} µm) es mayor que el radio ({R} µm). En el régimen estacionario se espera una concentración relativamente homogénea.')
+        st.info(f'**Con estos valores, φ = {phi:.2f}:** la longitud característica de penetración ({ell:.1f} µm) es mayor que el radio ({R} µm). En el régimen estacionario se espera una concentración relativamente homogénea.')
     elif phi < 3:
         st.info(f'**Con estos valores, φ = {phi:.2f}:** difusión y retirada compiten a escalas comparables. Se espera un gradiente de concentración apreciable entre la superficie y el centro.')
     else:
@@ -438,14 +438,9 @@ with tab4:
 
     st.markdown('### Lectura física de los resultados')
     st.markdown(r'''
-    Las tres comparaciones muestran que el reparto espacial depende tanto de la **velocidad
-    difusiva** como de la **cinética de retirada** y de la **longitud que debe recorrerse**.
-    El grupo $\phi=R\sqrt{k/D}$ reúne esas tres dependencias en una sola magnitud.
-    El experimento D muestra que conservar $\phi$ mantiene el perfil estacionario
-    normalizado, pero no necesariamente la evolución temporal.
-    Conviene evitar la interpretación simplista «más captación = más fármaco en todo el tumor»:
-    el modelo representa la **fracción libre**, que puede disminuir en el interior al
-    elevar $k$. Tampoco podemos concluir que esa captación implique una mayor eficacia.
+Los experimentos A, B y C muestran cómo influyen el coeficiente de difusión \(D\), la constante de captación \(k\) y el radio del esferoide \(R\) en la penetración del fármaco. Al aumentar \(k\), las moléculas permanecen libres durante menos tiempo. Por tanto, si mantenemos constantes \(D\), \(R\) y la concentración superficial, menos moléculas alcanzan las capas profundas y la concentración de fármaco libre en el centro disminuye.
+
+El parámetro \(\phi=R\sqrt{k/D}\) reúne esos tres factores y determina el perfil estacionario de concentración relativa en función de \(r/R\). El experimento D muestra que, al cuadruplicar simultáneamente \(D\) y \(k\), se conserva \(\phi\) y se obtiene el mismo perfil estacionario, aunque el sistema evoluciona cuatro veces más rápido. Estas conclusiones describen la distribución del fármaco libre. Para valorar la eficacia del tratamiento habría que estudiar también qué ocurre con las moléculas captadas y qué efecto producen en las células..
     ''')
 
 # ===== 05 =====
