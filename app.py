@@ -292,7 +292,18 @@ with tab3:
     st.caption('Los porcentajes se refieren a la concentración superficial normalizada, no a células afectadas ni a eficacia terapéutica.')
     if k > 0 and (R/160) > 0.5*np.sqrt(D/k):
         st.warning('La longitud de penetración es pequeña respecto a la malla de 160 capas: en estos parámetros extremos, conviene refinar la discretización para obtener resultados cuantitativos precisos.')
-    st.plotly_chart(curvas_temporales(res), use_container_width=True)
+        st.subheader('Evolución temporal de la concentración libre')
+    figura_temporal = curvas_temporales(res)
+    figura_temporal.update_layout(
+        title_text='',
+        margin=dict(t=15, b=110),
+        legend=dict(
+            orientation='h',
+            x=0, xanchor='left',
+            y=-0.25, yanchor='top',
+        ),
+    )
+    st.plotly_chart(figura_temporal, use_container_width=True)
     with st.expander('▶ Ver animación de la penetración (controles de reproducción)'):
         st.plotly_chart(animacion_concentracion(res),use_container_width=True)
         st.caption('Los fotogramas se calculan con el mismo modelo que las demás gráficas. La reproducción se controla dentro de la figura.')
