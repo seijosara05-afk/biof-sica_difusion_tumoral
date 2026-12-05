@@ -295,8 +295,14 @@ with tab3:
         st.subheader('Evolución temporal de la concentración libre')
     figura_temporal = curvas_temporales(res)
     figura_temporal.update_layout(
-        title_text='',
-        margin=dict(t=15, b=110),
+        title=dict(
+            text='Evolución temporal de la concentración libre',
+            x=0.5,
+            xanchor='center',
+            y=0.97,
+            yanchor='top',
+        ),
+        margin=dict(t=65, b=110),
         legend=dict(
             orientation='h',
             x=0, xanchor='left',
