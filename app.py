@@ -186,7 +186,7 @@ with tab1:
     if k == 0:
         st.success('**Con estos valores:** no hay retirada de sustancia libre. Si mantenemos el suministro exterior el tiempo suficiente, la concentración tenderá a uniformizarse en todo el esferoide.')
     elif phi < 1:
-        st.info(f'**Con estos valores, φ = {phi:.2f}:** la longitud característica de penetración ({ell:.1f} µm) es mayor que el radio ({R} µm). En el régimen estacionario se espera una concentración relativamente homogénea.')
+        st.info(f'**Con estos valores, φ = {phi:.2f}(en 02 se explica qué es φ):** la longitud característica de penetración ({ell:.1f} µm) es mayor que el radio ({R} µm). En el régimen estacionario se espera una concentración relativamente homogénea.')
     elif phi < 3:
         st.info(f'**Con estos valores, φ = {phi:.2f}:** difusión y retirada compiten a escalas comparables. Se espera un gradiente de concentración apreciable entre la superficie y el centro.')
     else:
