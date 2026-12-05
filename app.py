@@ -402,7 +402,24 @@ with tab4:
                             xaxis_title='Tiempo (min)',
                             yaxis_title='Concentración central C(0,t)/Cₛ')
         fig_d.update_yaxes(rangemode='tozero')
-        st.plotly_chart(formatear(fig_d, 420), use_container_width=True,
+        fig_d = formatear(fig_d, 480)
+
+        fig_d.update_layout(
+            margin=dict(t=95),
+            title=dict(
+                y=0.97,
+                yanchor='top'
+            ),
+            legend=dict(
+                orientation='h',
+                x=0,
+                y=1.04,
+                xanchor='left',
+                yanchor='bottom'
+            )
+        )
+
+        st.plotly_chart(fig_d, use_container_width=True,
                         key='exp_d_centro')
         st.caption('Las curvas se calculan con 160 capas esféricas: el centro se '
                    'aproxima mediante la primera capa, situada en r = Δr/2. '
