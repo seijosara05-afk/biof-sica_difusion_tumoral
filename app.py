@@ -98,8 +98,8 @@ def calcular(D, k, R, duracion_min, n=160):
 res = calcular(D, k, R, horizonte)
 
 st.markdown('''<section class="hero">
-<div class="eyebrow">BIOFÍSICA · PROYECTO FINAL · LABORATORIO VIRTUAL</div>
-<h1>¿Por qué los fármacos no siempre alcanzan el interior de los tumores?</h1>
+<div class="eyebrow">BIOFÍSICA · LABORATORIO VIRTUAL</div>
+<h1>Transporte y penetración de fármacos en tejidos tumorales</h1>
 <p>Simulación interactiva del transporte molecular en esferoides tumorales ·<br>
 Difusión, captación, geometría y cuantificación de distribuciones.</p>
 </section>''', unsafe_allow_html=True)
