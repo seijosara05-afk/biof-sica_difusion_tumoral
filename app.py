@@ -374,8 +374,31 @@ with tab3:
 
 # ===== 04 =====
 with tab4:
-    st.header('04 — ¿Qué hemos descubierto?')
-    st.markdown('Cuatro experimentos numéricos: **en A, B y C variamos un parámetro cada vez**. En D modificamos simultáneamente $D$ y $k$ para conservar $\phi$ y estudiar la evolución temporal.')
+    
+    st.header('04 — Experimentos numéricos')
+
+    st.markdown(r"""
+    En esta sección utilizamos el modelo de reacción-difusión
+    para estudiar cómo influyen los distintos parámetros físicos
+    en la distribución de fármaco libre dentro del esferoide tumoral.
+
+    Para ello, realizamos **cuatro experimentos numéricos**.
+    En los tres primeros analizamos por separado el efecto del
+    **coeficiente de difusión $D$**, la **constante de retirada $k$**
+    y el **radio del esferoide $R$**, manteniendo constantes
+    los restantes parámetros.
+
+    El cuarto experimento estudia la evolución temporal de dos
+    sistemas que, pese a presentar diferentes valores de
+    difusión y captación, alcanzan la **misma distribución
+    estacionaria de concentración normalizada**.
+
+    Los resultados se comparan mediante los perfiles radiales
+    de concentración y distintos indicadores cuantitativos,
+    lo que permite interpretar la influencia de cada parámetro
+    sobre la penetración del fármaco libre.
+    """)
+
     tf = st.slider('Tiempo de comparación (min)', 15, 480, 120, 15, key='tiempo_comparacion')
     def mostrar_casos(casos_param):
         lista=[]; filas=[]
