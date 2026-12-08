@@ -744,32 +744,6 @@ with tab6:
     st.header('06 — Conclusiones y referencias')
     st.markdown('### Conclusiones de la simulación')
     
-    st.markdown(f"""
-    Con los parámetros seleccionados
-    (**D = {D:g} µm²/s**, **k = {k:.4g} s⁻¹**
-    y **R = {R} µm**), utilizamos la distribución
-    calculada por el modelo biofísico como referencia
-    para generar la imagen simulada.
-
-    Estos resultados son predicciones de un modelo
-    idealizado. La difusión y la retirada de sustancia
-    libre compiten; la geometría esférica introduce
-    distancias de transporte variables y hace relevante
-    la relación entre tamaño y longitud característica.
-
-    Comparar escenarios con una sola variable modificada
-    ayuda a identificar mecanismos, pero no proporciona
-    parámetros farmacológicos reales.
-    """)
-
-    st.markdown('### Limitaciones')
-    st.markdown('''
-    - No hay vasos, convección, necrosis, heterogeneidad, receptores saturables ni unión reversible explícita.
-    - El baño externo tiene una concentración constante: no se modela una dosis intravenosa real.
-    - La sustancia libre retirada no se sigue en un compartimento celular; no se modela la eficacia ni la toxicidad.
-    - Las figuras 2D son cortes de un modelo radial 3D; la pestaña de imagen molecular no reconstruye datos PET.
-    - Los parámetros son exploratorios; sería necesario contrastarlos con experimentos para estudiar un compuesto concreto.
-    ''')
     st.markdown('### Bibliografía y relación con la asignatura')
     st.markdown('''
     1. **Ruso, J. M.** *Modelos matemáticos*, material de Biofísica de la USC,
