@@ -363,9 +363,6 @@ with tab3:
         ),
     )
     st.plotly_chart(figura_temporal, use_container_width=True)
-    with st.expander('▶ Ver animación de la penetración (controles de reproducción)'):
-        st.plotly_chart(animacion_concentracion(res),use_container_width=True)
-        st.caption('Los fotogramas se calculan con el mismo modelo que las demás gráficas. La reproducción se controla dentro de la figura.')
 
     csv_radial = pd.DataFrame({'radio_um':res.radios,'concentracion_relativa':res.valores[:,idx]}).to_csv(index=False).encode('utf-8-sig')
     csv_temporal = pd.DataFrame({'tiempo_min':res.tiempos/60,
