@@ -453,61 +453,119 @@ with tab4:
         st.caption('Se utiliza r/R para superponer perfiles de esferoides con distintos radios.')
 
     with d:
+        
         import plotly.graph_objects as go
         from graficos import formatear, COLORS
 
-        st.subheader('Experimento D — Misma distribución estacionaria, distinta evolución temporal')
-        st.markdown(r'''
-        **Hipótesis.** Dos sistemas pueden alcanzar la misma distribución estacionaria
-        de fármaco libre y, sin embargo, tardar tiempos diferentes en aproximarse a ella.
+        st.subheader(
+            'Experimento D — Igual distribución estacionaria, distinta rapidez de evolución'
+        )
 
-        Comparamos el **sistema A**, con los parámetros $D$ y $k$ de la barra lateral,
-        y el **sistema B**, en el que cuadruplicamos simultáneamente ambos parámetros.
-        Mantenemos el mismo radio $R$, la misma condición inicial y la misma
-        concentración superficial $C_s$.
-        ''')
-        st.latex(r'\phi_A=R\sqrt{\frac{k}{D}}=R\sqrt{\frac{4k}{4D}}=\phi_B')
         st.markdown(r'''
-        El cociente $k/D$ no cambia, por lo que ambos sistemas comparten el mismo
-        perfil estacionario normalizado. Sin embargo, en B tanto la difusión
-        como la retirada evolucionan en una escala temporal cuatro veces menor.
-        ''')
-        st.latex(r'\frac{C_B(r,t)}{C_s}=\frac{C_A(r,4t)}{C_s}')
+        **Hipótesis.** Dos sistemas con diferentes valores de difusión
+        y captación pueden alcanzar la misma distribución estacionaria
+        de fármaco libre, pero hacerlo en tiempos diferentes.
 
-        # Los dos sistemas se resuelven con el mismo modelo de volúmenes finitos.
-        # Se utiliza el tiempo de comparación de la pestaña 04.
-        tiempos_d = np.unique(np.r_[np.linspace(0., tf*60., 401),
-                                    np.geomspace(0.1, tf*60., 200)])
+        Para comprobarlo, comparamos dos sistemas con el mismo radio
+        y las mismas condiciones iniciales y de contorno.
+
+        En el **sistema A** utilizamos los valores de $D$ y $k$
+        seleccionados en la barra lateral. En el **sistema B**
+        multiplicamos ambos parámetros por cuatro.
+
+        Como el cociente $k/D$ permanece constante, los dos sistemas
+        tienen el mismo parámetro adimensional:
+        ''')
+
+        st.latex(
+            r'\phi_A=R\sqrt{\frac{k}{D}}'
+            r'=R\sqrt{\frac{4k}{4D}}=\phi_B'
+        )
+
+        st.markdown(r'''
+        Por tanto, esperamos obtener la **misma distribución
+        estacionaria de concentración normalizada**, aunque
+        la evolución temporal de ambos sistemas sea diferente.
+        ''')
+
+        # Simulación de los dos sistemas con el mismo modelo numérico.
+        # El tiempo final viene determinado por el deslizador del apartado 04.
+
+        tiempos_d = np.unique(np.r_[
+            np.linspace(0., tf * 60., 401),
+            np.geomspace(0.1, tf * 60., 200)
+        ])
+
         sistema_a_d = simular(D, k, R, tiempos_d, n=160)
-        sistema_b_d = simular(4*D, 4*k, R, tiempos_d, n=160)
-        centro_est_d = float(perfil_estacionario_analitico(
-            np.array([0.]), D, k, R)[0])
+        sistema_b_d = simular(4 * D, 4 * k, R, tiempos_d, n=160)
 
-        st.markdown(f'**Sistema A:** D = {D:g} µm²/s; k = {k:.4g} s⁻¹.  \n'
-                    f'**Sistema B:** D = {4*D:g} µm²/s; k = {4*k:.4g} s⁻¹.  \n'
-                    f'**Parámetros comunes:** R = {R} µm; φ = {sistema_a_d.phi:.3f}.')
-        st.latex(r'\frac{C_\infty(0)}{C_s}=\frac{\phi}{\sinh\phi}'
-                 r'\quad (\phi=0:\ \mathrm{límite}=1)')
-        st.markdown(f'Concentración central estacionaria común: '
-                    f'**{100*centro_est_d:.4g} % de Cₛ**.')
+        # Concentración central estacionaria analítica común.
+        centro_est_d = float(
+            perfil_estacionario_analitico(
+                np.array([0.]), D, k, R
+            )[0]
+        )
 
+        st.markdown('#### Parámetros de los sistemas')
+
+        st.markdown(
+            f'**Sistema A:** D = {D:g} µm²/s; '
+            f'k = {k:.4g} s⁻¹.  \n'
+            f'**Sistema B:** D = {4*D:g} µm²/s; '
+            f'k = {4*k:.4g} s⁻¹.  \n'
+            f'**Parámetros comunes:** R = {R} µm; '
+            f'φ = {sistema_a_d.phi:.3f}.'
+        )
+
+        st.metric(
+            'Concentración central estacionaria común',
+            f'{100 * centro_est_d:.2f} % de Cₛ'
+        )
+
+        st.markdown('#### Comparación de la evolución temporal')
+
+        # Representación de las concentraciones centrales.
         fig_d = go.Figure()
+
         for salida_d, nombre_d, color_d in [
             (sistema_a_d, 'Sistema A (D, k)', COLORS[0]),
             (sistema_b_d, 'Sistema B (4D, 4k)', COLORS[1])
         ]:
-            fig_d.add_trace(go.Scatter(
-                x=salida_d.tiempos/60., y=salida_d.centro,
-                mode='lines', name=nombre_d,
-                line=dict(color=color_d, width=3),
-                hovertemplate='t=%{x:.2f} min<br>C(0,t)/Cₛ=%{y:.5g}<extra></extra>'))
-        fig_d.add_trace(go.Scatter(
-            x=[0., tf], y=[centro_est_d, centro_est_d],
-            mode='lines', name='Estacionario analítico común',
-            line=dict(color=COLORS[2], width=2, dash='dash')))
-        fig_d.update_layout(title='Evolución temporal de la concentración central',
-                            xaxis_title='Tiempo (min)',
-                            yaxis_title='Concentración central C(0,t)/Cₛ')
+            fig_d.add_trace(
+                go.Scatter(
+                    x=salida_d.tiempos / 60.,
+                    y=salida_d.centro,
+                    mode='lines',
+                    name=nombre_d,
+                    line=dict(color=color_d, width=3),
+                    hovertemplate=(
+                        't=%{x:.2f} min<br>'
+                        'C/Cₛ=%{y:.5g}<extra></extra>'
+                    )
+                )
+            )
+
+        # Referencia analítica del estado estacionario.
+        fig_d.add_trace(
+            go.Scatter(
+                x=[0., tf],
+                y=[centro_est_d, centro_est_d],
+                mode='lines',
+                name='Estacionario analítico común',
+                line=dict(
+                    color=COLORS[2],
+                    width=2,
+                    dash='dash'
+                )
+            )
+        )
+
+        fig_d.update_layout(
+            title='Evolución temporal de la concentración central',
+            xaxis_title='Tiempo (min)',
+            yaxis_title='Concentración central C(0,t)/Cₛ'
+        )
+
         fig_d.update_yaxes(rangemode='tozero')
         fig_d = formatear(fig_d, 480)
 
@@ -526,23 +584,57 @@ with tab4:
             )
         )
 
-        st.plotly_chart(fig_d, use_container_width=True,
-                        key='exp_d_centro')
-        st.caption('Las curvas se calculan con 160 capas esféricas: el centro se '
-                   'aproxima mediante la primera capa, situada en r = Δr/2. '
-                   'La línea discontinua es la solución analítica en r = 0. '
-                   'Puede haber pequeñas diferencias por discretización espacial. '
-                   'Si el tiempo de comparación es corto, las curvas pueden no '
-                   'haber alcanzado todavía el régimen estacionario.')
+        st.plotly_chart(
+            fig_d,
+            use_container_width=True,
+            key='exp_d_centro'
+        )
+
+        st.caption(
+            'La línea discontinua representa la concentración '
+            'central estacionaria analítica. Las curvas numéricas '
+            'utilizan 160 capas esféricas y aproximan la concentración '
+            'central mediante la primera capa. Pueden existir '
+            'pequeñas diferencias debidas a la discretización.'
+        )
+
         st.markdown(r'''
-        **Interpretación física.** Ambos sistemas parten de concentración central nula.
-        El sistema B recorre la misma evolución que A en una cuarta parte del tiempo.
-        Ambos tienden a la misma concentración central estacionaria, aunque pueden
-        presentar concentraciones distintas en un mismo instante.
+        **Interpretación de los resultados.**
+
+        El sistema B evoluciona **cuatro veces más rápido**
+        que el sistema A, pero ambos se aproximan a la misma
+        concentración central estacionaria.
+
+        Esto demuestra que una misma distribución estacionaria
+        no implica una misma evolución temporal. Por tanto,
+        para comprender el transporte del fármaco libre,
+        es necesario estudiar tanto su distribución final
+        como el tiempo que tarda en establecerse.
         ''')
-        st.info('Una misma distribución estacionaria no implica una misma evolución '
-                'temporal. Por eso es necesario resolver la ecuación completa '
-                'dependiente del tiempo, y no solo su solución estacionaria.')
+
+        with st.expander(
+            '¿Por qué el sistema B evoluciona cuatro veces más rápido?'
+        ):
+            st.markdown(r'''
+            Al multiplicar simultáneamente $D$ y $k$ por cuatro,
+            la relación entre difusión y retirada permanece
+            constante, pero las escalas temporales se reducen
+            a la cuarta parte.
+
+            Matemáticamente, se cumple:
+            ''')
+
+            st.latex(
+                r'\frac{C_B(r,t)}{C_s}'
+                r'=\frac{C_A(r,4t)}{C_s}'
+            )
+
+            st.markdown(r'''
+            Esto significa que la distribución que presenta
+            el sistema A a los 40 minutos, por ejemplo,
+            coincide con la que presenta el sistema B
+            a los 10 minutos, comparando la misma posición radial.
+            ''')
 
 
 # ===== 05 =====
