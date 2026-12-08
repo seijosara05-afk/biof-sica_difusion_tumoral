@@ -737,18 +737,19 @@ with tab5:
     """)
 
     ''')
-    st.info('En PET real, la incertidumbre depende de los recuentos detectados, correcciones, reconstrucción, volumen parcial, delimitación de regiones y otros factores. Aquí solo aislamos dos mecanismos mediante un modelo didáctico 2D.')
+
 
 # ===== 06 =====
 with tab6:
     st.header('06 — Conclusiones y referencias')
     st.markdown('### Conclusiones de la simulación')
-    st.markdown(f'''
-    Con los parámetros seleccionados (**D = {D:g} µm²/s, k = {k:.3f} s⁻¹,
-    R = {R:g} µm**), la razón adimensional es **φ = {res.phi:.2f}**.
-    En el instante final de **{horizonte} min**, la concentración libre media del esferoide
-    equivale al **{100*res.media[-1]:.2f} %** de la concentración superficial, mientras que
-    la primera capa central alcanza aproximadamente el **{100*res.centro[-1]:.3g} %**.
+    st.markdown(f"""
+    Con los parámetros seleccionados
+    (**D = {D:g} µm²/s**, **k = {k:.4g} s⁻¹**
+    y **R = {R} µm**), utilizamos la distribución
+    calculada por el modelo biofísico como referencia
+    para generar la imagen simulada.
+    """)
 
     Estos resultados son predicciones de un modelo idealizado. La difusión y la
     retirada de sustancia libre compiten; la geometría esférica introduce distancias
