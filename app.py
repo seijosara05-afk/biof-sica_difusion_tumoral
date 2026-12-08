@@ -694,8 +694,8 @@ with tab5:
         st.plotly_chart(figura_imagenes(coords,verdad,observacion,frac_roi*R),use_container_width=True)
     with m2:
         st.markdown('#### Cuantificación en la ROI')
-        st.metric('Señal media verdadera',f'{referencia:.4f}')
-        st.metric('Señal media estimada',f'{estimacion:.4f}')
+        st.metric('Señal media de referencia en la ROI',f'{referencia:.4f}')
+        st.metric('Señal media de la imagen simulada',f'{estimacion:.4f}')
         st.metric('Diferencia absoluta',f'{estimacion-referencia:+.4f}')
         st.caption('Unidades de actividad relativas; no se ha calculado SUV ni un biomarcador clínico.')
     # Repeticiones independientes de recuentos de Poisson para medir precisión.
