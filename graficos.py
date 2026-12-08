@@ -215,7 +215,7 @@ def figura_imagenes(coords, real, medida, radio_roi):
     fig = make_subplots(
         rows=1,
         cols=2,
-        subplot_titles=['Distribución verdadera (2D)', 'Imagen sintética observada'],
+        subplot_titles=['Distribución de referencia (modelo biofísico)', 'Imagen simulada con resolución limitada y ruido'],
         horizontal_spacing=0.13,
     )
 
