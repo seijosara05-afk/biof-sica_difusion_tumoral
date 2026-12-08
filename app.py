@@ -745,19 +745,6 @@ with tab6:
     st.markdown('### Conclusiones de la simulación')
     
     st.markdown('### Bibliografía y relación con la asignatura')
-    st.markdown('''
-    1. **Ruso, J. M.** *Modelos matemáticos*, material de Biofísica de la USC,
-       especialmente las diapositivas de ecuaciones de reacción–difusión (pp. 34–36).
-    2. **Minchinton, A. I. y Tannock, I. F. (2006).** Drug penetration in solid tumours.
-       *Nature Reviews Cancer*, 6, 583–592.
-       [DOI: 10.1038/nrc1893](https://doi.org/10.1038/nrc1893).
-    3. **Kim, M., Gillies, R. J. y Rejniak, K. A. (2013).** Current Advances in Mathematical
-       Modeling of Anti-Cancer Drug Penetration into Tumor Tissues.
-       *Frontiers in Oncology*, 3, 278.
-       [DOI: 10.3389/fonc.2013.00278](https://doi.org/10.3389/fonc.2013.00278).
-    4. **Ruso, J. M.** *Dimensiones y constituyentes de los sistemas biológicos*,
-       material de Biofísica de la USC (importancia de la escala térmica $k_B T$).
-    ''')
     st.markdown('### Reproducibilidad y edición')
     st.markdown('''
     El repositorio incluye `modelo.py` (ecuaciones y cálculo), `graficos.py`
