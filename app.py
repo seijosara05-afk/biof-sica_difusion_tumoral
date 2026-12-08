@@ -708,11 +708,34 @@ with tab5:
     p1.metric('Sesgo estimado (media de 200 − verdad)',f'{sesgo:+.5f}')
     p2.metric('Desviación típica entre réplicas',f'{dispersion:.5f}')
     p3.metric('Número de realizaciones', '200')
-    st.markdown(r'''
-    **Interpretación.** Cambiar la resolución espacial puede alterar la señal media
-    dentro de una región de interés. Cambiar los recuentos modifica la dispersión de
-    las estimaciones. El sesgo compara la media de las medidas simuladas con una
-    referencia conocida; la desviación típica cuantifica su variabilidad.
+    
+    st.markdown(r"""
+    ### Interpretación de los resultados
+
+    La comparación entre la distribución de referencia y la imagen
+    simulada permite estudiar dos limitaciones diferentes de la
+    cuantificación.
+
+    Por una parte, la **resolución espacial limitada** modifica
+    la distribución observada al mezclar señales de regiones vecinas.
+    Esto puede provocar que la señal media estimada en una región
+    de interés sea diferente de su valor de referencia.
+
+    Por otra parte, el **ruido estadístico** hace que los resultados
+    varíen entre simulaciones independientes. Esta variabilidad
+    se cuantifica mediante la desviación típica de las estimaciones.
+
+    En la configuración mostrada, las estimaciones presentan una
+    dispersión pequeña, pero su valor medio es superior al de
+    referencia. Esto demuestra que **una medida puede ser reproducible
+    y, sin embargo, presentar un sesgo sistemático**.
+
+    Por tanto, la calidad de una cuantificación no depende únicamente
+    de las fluctuaciones estadísticas, sino también de las
+    limitaciones de resolución y del procedimiento utilizado
+    para medir la señal.
+    """)
+
     ''')
     st.info('En PET real, la incertidumbre depende de los recuentos detectados, correcciones, reconstrucción, volumen parcial, delimitación de regiones y otros factores. Aquí solo aislamos dos mecanismos mediante un modelo didáctico 2D.')
 
