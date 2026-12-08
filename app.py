@@ -639,14 +639,35 @@ with tab4:
 
 # ===== 05 =====
 with tab5:
-    st.header('05 — Aplicación a imagen molecular')
-    st.markdown('''
-    **Extensión conceptual inspirada en PET preclínica.** Partimos de una sección 2D
-    del campo calculado en el laboratorio y suponemos, *únicamente para este experimento*,
-    que su valor es proporcional a una actividad radiactiva hipotética. Simulamos una
-    imagen de baja resolución mediante desenfoque gaussiano y ruido de Poisson sobre
-    los píxeles. **Esto no es un simulador de adquisición ni de reconstrucción PET.**
-    ''')
+    st.header('05 — Aplicación complementaria: cuantificación mediante imagen molecular')
+    st.markdown(r"""
+    En los experimentos anteriores hemos estudiado cómo la
+    difusión, la captación y el tamaño del esferoide determinan
+    la distribución espacial y temporal de un fármaco libre.
+    Sin embargo, hasta ahora hemos trabajado con distribuciones
+    calculadas directamente a partir del modelo matemático.
+
+    **¿Qué ocurriría si quisiéramos cuantificar esa distribución
+    mediante una técnica de imagen?**
+
+    Para explorar esta cuestión, utilizamos una sección
+    bidimensional del esferoide obtenida con nuestro modelo
+    y simulamos algunas limitaciones físicas que pueden aparecer
+    durante una medida de imagen molecular.
+
+    Tomando como referencia conceptual la **tomografía por emisión
+    de positrones (PET)**, suponemos que la distribución calculada
+    es proporcional a una actividad radiactiva hipotética.
+    A continuación, introducimos dos efectos: la **resolución
+    espacial limitada** y las **fluctuaciones estadísticas**
+    asociadas al número de recuentos detectados.
+
+    El objetivo es estudiar cómo estos efectos pueden modificar
+    la señal medida y su cuantificación, incluso cuando la
+    distribución original es conocida. Destacamos que se trata de una
+    **simulación didáctica, no de una reconstrucción PET real**.
+    """)
+
     x1,x2,x3,x4=st.columns(4)
     with x1:
         fwhm = st.slider('Desenfoque FWHM (µm)', 10, 250, 85, 5)
