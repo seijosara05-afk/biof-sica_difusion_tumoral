@@ -93,8 +93,6 @@ div[data-testid="stMetric"] [data-testid="stMetricValue"] * {
     background-color: #E5E7EB !important;
     border-color: #9CA3AF !important;
 }
-
-
 </style>
 ''', unsafe_allow_html=True)
 
@@ -226,8 +224,7 @@ with tab1:
     característico de retirada $t_k=1/k$ (cuando $k>0$) y la longitud
     $\ell=\sqrt{D/k}$. Esta última nos indica cuánto puede penetrar
     característicamente la concentración libre antes de disminuir de forma
-    apreciable por captación.
-    """)
+    apreciable por captación.""")
     t_d = R**2 / D
     t_k = float('inf') if k == 0 else 1 / k
     escala1,escala2,escala3=st.columns(3)
@@ -348,8 +345,27 @@ with tab3:
     st.caption('Los porcentajes se refieren a la concentración superficial normalizada, no a células afectadas ni a eficacia terapéutica.')
     if k > 0 and (R/160) > 0.5*np.sqrt(D/k):
         st.warning('La longitud de penetración es pequeña respecto a la malla de 160 capas: en estos parámetros extremos, conviene refinar la discretización para obtener resultados cuantitativos precisos.')
-    st.plotly_chart(curvas_temporales(res), use_container_width=True)
-   
+        st.subheader('Evolución temporal de la concentración libre')
+    figura_temporal = curvas_temporales(res)
+    figura_temporal.update_layout(
+        title=dict(
+            text='Evolución temporal de la concentración libre',
+            x=0.5,
+            xanchor='center',
+            y=0.97,
+            yanchor='top',
+        ),
+        margin=dict(t=65, b=110),
+        legend=dict(
+            orientation='h',
+            x=0, xanchor='left',
+            y=-0.25, yanchor='top',
+        ),
+    )
+    st.plotly_chart(figura_temporal, use_container_width=True)
+    with st.expander('▶ Ver animación de la penetración (controles de reproducción)'):
+        st.plotly_chart(animacion_concentracion(res),use_container_width=True)
+        st.caption('Los fotogramas se calculan con el mismo modelo que las demás gráficas. La reproducción se controla dentro de la figura.')
 
     csv_radial = pd.DataFrame({'radio_um':res.radios,'concentracion_relativa':res.valores[:,idx]}).to_csv(index=False).encode('utf-8-sig')
     csv_temporal = pd.DataFrame({'tiempo_min':res.tiempos/60,
@@ -362,7 +378,7 @@ with tab3:
 # ===== 04 =====
 with tab4:
     st.header('04 — ¿Qué hemos descubierto?')
-    st.markdown('Tres experimentos numéricos: **en cada uno variamos solo un parámetro**, manteniendo los demás y el instante final constantes. El botón del laboratorio permite explorar más casos.')
+    st.markdown('Cuatro experimentos numéricos: **en A, B y C variamos un parámetro cada vez**. En D modificamos simultáneamente $D$ y $k$ para conservar $\phi$ y estudiar la evolución temporal.')
     tf = st.slider('Tiempo de comparación (min)', 15, 480, 120, 15, key='tiempo_comparacion')
     def mostrar_casos(casos_param):
         lista=[]; filas=[]
@@ -377,35 +393,153 @@ with tab4:
                 'Volumen ≥10% (%)':round(porcentaje_volumen_superior_umbral(
                     salida.radios,salida.valores[:,-1],rr),1)
             })
-        st.plotly_chart(comparar_perfiles(lista,tf),use_container_width=True)
+        figura = comparar_perfiles(lista, tf)
+        figura.update_layout(title_text="", margin=dict(t=55))
+        figura.update_layout(legend=dict(x=0, y=1.02, xanchor="left", yanchor="bottom"))
+        st.plotly_chart(figura, use_container_width=True)
         st.dataframe(pd.DataFrame(filas),hide_index=True,use_container_width=True)
         return filas
 
-    a,b,c=st.tabs(['A · Cambiar la difusión','B · Cambiar la captación','C · Cambiar el radio'])
+    a,b,c,d=st.tabs(['A · Cambiar la difusión','B · Cambiar la captación','C · Cambiar el radio','D · Régimen estacionario'])
     with a:
         st.markdown('**Hipótesis.** A igualdad de geometría y captación, aumentar $D$ favorece la penetración de moléculas libres.')
-        aa=mostrar_casos([('D/4',D/4,k,R),('D (referencia)',D,k,R),('4D',4*D,k,R)])
+        st.subheader(f'Penetración al variar la difusión · {tf} min')
+        aa = mostrar_casos([
+            ('D/4', D/4, k, R),
+            ('D (referencia)', D, k, R),
+            ('4D', 4*D, k, R),
+        ])
         st.markdown(f'**Resultado numérico:** al comparar D/4 y 4D, la fracción de volumen por encima del 10 % superficial cambia de **{aa[0]["Volumen ≥10% (%)"]:.1f} %** a **{aa[2]["Volumen ≥10% (%)"]:.1f} %**.')
         st.caption('Comparación a tiempo fijo. La magnitud del efecto depende de si el régimen es transitorio o estacionario.')
     with b:
         st.markdown('**Hipótesis.** Una retirada rápida de moléculas libres reduce su capacidad de alcanzar las regiones interiores.')
-        bb=mostrar_casos([('Sin retirada (k=0)',D,0.,R),('k (referencia)',D,k,R),('4k',D,4*k,R)])
+        st.subheader(f'Penetración al variar la captación · {tf} min')
+        bb = mostrar_casos([
+            ('Sin retirada (k=0)', D, 0., R),
+            ('k (referencia)', D, k, R),
+            ('4k', D, 4*k, R),
+        ])
         st.markdown(f'**Resultado numérico:** la concentración media libre es **{bb[0]["C media (% Cₛ)"]:.2f} %** sin captación, frente a **{bb[2]["C media (% Cₛ)"]:.2f} %** para 4k.')
         st.caption('El término -kC representa una desaparición efectiva de sustancia libre; no permite deducir qué fracción queda unida a las células.')
     with c:
         st.markdown('**Hipótesis.** Aumentar la distancia hasta el centro dificulta su abastecimiento en el mismo tiempo de exposición.')
-        cc=mostrar_casos([('R/2',D,k,R/2),('R (referencia)',D,k,R),('1,5R',D,k,R*1.5)])
+        st.subheader(f'Penetración al variar el radio · {tf} min')
+        cc = mostrar_casos([
+            ('R/2', D, k, R/2),
+            ('R (referencia)', D, k, R),
+            ('1,5R', D, k, R*1.5),
+        ])
         st.markdown(f'**Resultado numérico:** al pasar de R/2 a 1,5R, la concentración media libre cambia de **{cc[0]["C media (% Cₛ)"]:.2f} %** a **{cc[2]["C media (% Cₛ)"]:.2f} %**.')
         st.caption('Se utiliza r/R para superponer perfiles de esferoides con distintos radios.')
 
+    with d:
+        import plotly.graph_objects as go
+        from graficos import formatear, COLORS
+
+        st.subheader('Experimento D — Misma distribución estacionaria, distinta evolución temporal')
+        st.markdown(r'''
+        **Hipótesis.** Dos sistemas pueden alcanzar la misma distribución estacionaria
+        de fármaco libre y, sin embargo, tardar tiempos diferentes en aproximarse a ella.
+
+        Comparamos el **sistema A**, con los parámetros $D$ y $k$ de la barra lateral,
+        y el **sistema B**, en el que cuadruplicamos simultáneamente ambos parámetros.
+        Mantenemos el mismo radio $R$, la misma condición inicial y la misma
+        concentración superficial $C_s$.
+        ''')
+        st.latex(r'\phi_A=R\sqrt{\frac{k}{D}}=R\sqrt{\frac{4k}{4D}}=\phi_B')
+        st.markdown(r'''
+        El cociente $k/D$ no cambia, por lo que ambos sistemas comparten el mismo
+        perfil estacionario normalizado. Sin embargo, en B tanto la difusión
+        como la retirada evolucionan en una escala temporal cuatro veces menor.
+        ''')
+        st.latex(r'\frac{C_B(r,t)}{C_s}=\frac{C_A(r,4t)}{C_s}')
+
+        # Los dos sistemas se resuelven con el mismo modelo de volúmenes finitos.
+        # Se utiliza el tiempo de comparación de la pestaña 04.
+        tiempos_d = np.unique(np.r_[np.linspace(0., tf*60., 401),
+                                    np.geomspace(0.1, tf*60., 200)])
+        sistema_a_d = simular(D, k, R, tiempos_d, n=160)
+        sistema_b_d = simular(4*D, 4*k, R, tiempos_d, n=160)
+        centro_est_d = float(perfil_estacionario_analitico(
+            np.array([0.]), D, k, R)[0])
+
+        st.markdown(f'**Sistema A:** D = {D:g} µm²/s; k = {k:.4g} s⁻¹.  \n'
+                    f'**Sistema B:** D = {4*D:g} µm²/s; k = {4*k:.4g} s⁻¹.  \n'
+                    f'**Parámetros comunes:** R = {R} µm; φ = {sistema_a_d.phi:.3f}.')
+        st.latex(r'\frac{C_\infty(0)}{C_s}=\frac{\phi}{\sinh\phi}'
+                 r'\quad (\phi=0:\ \mathrm{límite}=1)')
+        st.markdown(f'Concentración central estacionaria común: '
+                    f'**{100*centro_est_d:.4g} % de Cₛ**.')
+
+        fig_d = go.Figure()
+        for salida_d, nombre_d, color_d in [
+            (sistema_a_d, 'Sistema A (D, k)', COLORS[0]),
+            (sistema_b_d, 'Sistema B (4D, 4k)', COLORS[1])
+        ]:
+            fig_d.add_trace(go.Scatter(
+                x=salida_d.tiempos/60., y=salida_d.centro,
+                mode='lines', name=nombre_d,
+                line=dict(color=color_d, width=3),
+                hovertemplate='t=%{x:.2f} min<br>C(0,t)/Cₛ=%{y:.5g}<extra></extra>'))
+        fig_d.add_trace(go.Scatter(
+            x=[0., tf], y=[centro_est_d, centro_est_d],
+            mode='lines', name='Estacionario analítico común',
+            line=dict(color=COLORS[2], width=2, dash='dash')))
+        fig_d.update_layout(title='Evolución temporal de la concentración central',
+                            xaxis_title='Tiempo (min)',
+                            yaxis_title='Concentración central C(0,t)/Cₛ')
+        fig_d.update_yaxes(rangemode='tozero')
+        fig_d = formatear(fig_d, 480)
+
+        fig_d.update_layout(
+            margin=dict(t=95),
+            title=dict(
+                y=0.97,
+                yanchor='top'
+            ),
+            legend=dict(
+                orientation='h',
+                x=0,
+                y=1.04,
+                xanchor='left',
+                yanchor='bottom'
+            )
+        )
+
+        st.plotly_chart(fig_d, use_container_width=True,
+                        key='exp_d_centro')
+        st.caption('Las curvas se calculan con 160 capas esféricas: el centro se '
+                   'aproxima mediante la primera capa, situada en r = Δr/2. '
+                   'La línea discontinua es la solución analítica en r = 0. '
+                   'Puede haber pequeñas diferencias por discretización espacial. '
+                   'Si el tiempo de comparación es corto, las curvas pueden no '
+                   'haber alcanzado todavía el régimen estacionario.')
+        st.markdown(r'''
+        **Interpretación física.** Ambos sistemas parten de concentración central nula.
+        El sistema B recorre la misma evolución que A en una cuarta parte del tiempo.
+        Ambos tienden a la misma concentración central estacionaria, aunque pueden
+        presentar concentraciones distintas en un mismo instante.
+        ''')
+        st.info('Una misma distribución estacionaria no implica una misma evolución '
+                'temporal. Por eso es necesario resolver la ecuación completa '
+                'dependiente del tiempo, y no solo su solución estacionaria.')
+
     st.markdown('### Lectura física de los resultados')
     st.markdown(r'''
-    Las tres comparaciones muestran que el reparto espacial depende tanto de la **velocidad
-    difusiva** como de la **cinética de retirada** y de la **longitud que debe recorrerse**.
-    El grupo $\phi=R\sqrt{k/D}$ reúne esas tres dependencias en una sola magnitud.
-    Conviene evitar la interpretación simplista «más captación = más fármaco en todo el tumor»:
-    el modelo representa la **fracción libre**, que puede disminuir en el interior al
-    elevar $k$. Tampoco podemos concluir que esa captación implique una mayor eficacia.
+    Los experimentos A, B y C muestran cómo influyen el coeficiente de difusión $D$,
+    la constante de captación $k$ y el radio del esferoide $R$ en la penetración del
+    fármaco. **Al aumentar $k$, las moléculas permanecen libres durante menos tiempo.**
+    Por tanto, si mantenemos constantes $D$, $R$ y la concentración superficial,
+    menos moléculas alcanzan las capas profundas y la concentración de fármaco libre
+    en el centro disminuye.
+
+    El parámetro $\phi=R\sqrt{k/D}$ reúne esos tres factores y determina el perfil
+    estacionario de concentración relativa en función de $r/R$. El experimento D
+    muestra que, al cuadruplicar simultáneamente $D$ y $k$, se conserva $\phi$ y se
+    obtiene el mismo perfil estacionario, aunque el sistema evoluciona cuatro veces
+    más rápido. Estas conclusiones describen la distribución del **fármaco libre**.
+    Para valorar la eficacia del tratamiento habría que estudiar también qué ocurre
+    con las moléculas captadas y qué efecto producen en las células.
     ''')
 
 # ===== 05 =====
@@ -513,4 +647,6 @@ with tab6:
     Todos los gráficos y resultados se obtienen de las ecuaciones implementadas,
     sin introducir datos experimentales inventados.
     ''')
+
+st.divider()
 
