@@ -14,9 +14,11 @@ import streamlit as st
 from scipy.ndimage import gaussian_filter
 from modelo import (simular, perfil_estacionario_analitico,
                     porcentaje_volumen_superior_umbral, perfil_en_2d)
-from graficos import (mapa_concentracion, animacion_concentracion,
-                      perfiles_tiempo, curvas_temporales, comparar_perfiles,
-                      figura_imagenes, histograma_montecarlo)
+from graficos import (
+    mapa_concentracion, perfiles_tiempo,
+    curvas_temporales, comparar_perfiles,
+    figura_imagenes, histograma_montecarlo
+)
 
 st.set_page_config(page_title='Biofísica · Difusión tumoral', page_icon='🧫',
                    layout='wide', initial_sidebar_state='expanded')
