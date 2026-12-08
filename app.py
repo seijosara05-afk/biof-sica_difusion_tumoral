@@ -544,23 +544,6 @@ with tab4:
                 'temporal. Por eso es necesario resolver la ecuación completa '
                 'dependiente del tiempo, y no solo su solución estacionaria.')
 
-    st.markdown('### Lectura física de los resultados')
-    st.markdown(r'''
-    Los experimentos A, B y C muestran cómo influyen el coeficiente de difusión $D$,
-    la constante de captación $k$ y el radio del esferoide $R$ en la penetración del
-    fármaco. **Al aumentar $k$, las moléculas permanecen libres durante menos tiempo.**
-    Por tanto, si mantenemos constantes $D$, $R$ y la concentración superficial,
-    menos moléculas alcanzan las capas profundas y la concentración de fármaco libre
-    en el centro disminuye.
-
-    El parámetro $\phi=R\sqrt{k/D}$ reúne esos tres factores y determina el perfil
-    estacionario de concentración relativa en función de $r/R$. El experimento D
-    muestra que, al cuadruplicar simultáneamente $D$ y $k$, se conserva $\phi$ y se
-    obtiene el mismo perfil estacionario, aunque el sistema evoluciona cuatro veces
-    más rápido. Estas conclusiones describen la distribución del **fármaco libre**.
-    Para valorar la eficacia del tratamiento habría que estudiar también qué ocurre
-    con las moléculas captadas y qué efecto producen en las células.
-    ''')
 
 # ===== 05 =====
 with tab5:
