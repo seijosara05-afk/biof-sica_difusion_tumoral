@@ -736,8 +736,6 @@ with tab5:
     para medir la señal.
     """)
 
-    ''')
-
 
 # ===== 06 =====
 with tab6:
