@@ -746,13 +746,5 @@ with tab6:
     
     st.markdown('### Bibliografía y relación con la asignatura')
     st.markdown('### Reproducibilidad y edición')
-    st.markdown('''
-    El repositorio incluye `modelo.py` (ecuaciones y cálculo), `graficos.py`
-    (visualizaciones), `app.py` (interfaz y contenido), `tests/test_modelo.py`
-    (pruebas automáticas) y `README.md` (instrucciones).
-    Todos los gráficos y resultados se obtienen de las ecuaciones implementadas,
-    sin introducir datos experimentales inventados.
-    ''')
-
 st.divider()
 
