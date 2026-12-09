@@ -690,13 +690,25 @@ with tab5:
     referencia=float(np.mean(verdad[roi]))
     estimacion=float(np.mean(observacion[roi]))
     m1,m2=st.columns([1.7,1])
+    
     with m1:
-        st.plotly_chart(figura_imagenes(coords,verdad,observacion,frac_roi*R),use_container_width=True)
+        st.plotly_chart(
+            figura_imagenes(coords, verdad, observacion, frac_roi*R),
+            use_container_width=True
+        )
+
+        st.caption(
+            'La circunferencia discontinua delimita la región '
+            'de interés (ROI), dentro de la cual calculamos '
+            'y comparamos la señal media de referencia y '
+            'la señal estimada en la imagen simulada.'
+        )
+
     with m2:
         st.markdown('#### Cuantificación en la ROI')
         st.metric('Señal media de referencia en la ROI',f'{referencia:.4f}')
         st.metric('Señal media de la imagen simulada',f'{estimacion:.4f}')
-        st.metric('Diferencia absoluta',f'{estimacion-referencia:+.4f}')
+        st.metric('Diferencia respecto a la referencia',f'{estimacion-referencia:+.4f}')
         st.caption('Unidades de actividad relativas; no se ha calculado SUV ni un biomarcador clínico.')
     # Repeticiones independientes de recuentos de Poisson para medir precisión.
     muestra = rng.poisson(lam, size=(200,npix,npix))/ganancia
@@ -725,10 +737,13 @@ with tab5:
     varíen entre simulaciones independientes. Esta variabilidad
     se cuantifica mediante la desviación típica de las estimaciones.
 
-    En la configuración mostrada, las estimaciones presentan una
-    dispersión pequeña, pero su valor medio es superior al de
-    referencia. Esto demuestra que **una medida puede ser reproducible
-    y, sin embargo, presentar un sesgo sistemático**.
+    
+    La comparación entre el **sesgo estimado** y la
+    **desviación típica** permite distinguir la exactitud
+    y la precisión de las estimaciones. Una dispersión
+    pequeña no garantiza que el valor medio de las
+    estimaciones coincida con la referencia.
+
 
     Por tanto, la calidad de una cuantificación no depende únicamente
     de las fluctuaciones estadísticas, sino también de las

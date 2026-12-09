@@ -270,7 +270,7 @@ def histograma_montecarlo(muestras, referencia):
         annotation_position='top right',
     )
     fig.update_layout(
-        title='Distribución de estimaciones en 200 adquisiciones simuladas',
+        title='Distribución de estimaciones en 200 realizaciones de ruido simuladas',
         xaxis_title='Señal media en la ROI (unidades relativas)',
         yaxis_title='Número de simulaciones',
     )
