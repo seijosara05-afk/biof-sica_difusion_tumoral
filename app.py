@@ -157,7 +157,7 @@ st.markdown('''<section class="hero">
 Difusión, captación, geometría y cuantificación de distribuciones.</p>
 </section>''', unsafe_allow_html=True)
 
-tab1,tab2,tab3,tab4,tab5,tab6 = st.tabs([
+tab1,tab2,tab3,tab4,tab5 = st.tabs([
     '01 · El problema', '02 · Modelo biofísico', '03 · Laboratorio',
     '04 · Experimentos', '05 · Aplicación complementaria'
 ])
