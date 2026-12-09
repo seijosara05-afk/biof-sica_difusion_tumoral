@@ -650,9 +650,7 @@ with tab5:
 
     Sin embargo, **conocer la distribución física de una sustancia
     y ser capaces de medirla correctamente son dos problemas
-    diferentes**.
-
-    **¿Qué ocurriría si intentásemos cuantificar esa distribución
+    diferentes**. **¿Qué ocurriría si intentásemos cuantificar esa distribución
     mediante una técnica de imagen?**
 
     Para responder a esta cuestión, partimos de una distribución
@@ -664,9 +662,7 @@ with tab5:
     bidimensional del esferoide y suponemos que su concentración
     es proporcional a una actividad radiactiva hipotética,
     tomando como referencia conceptual la **tomografía por
-    emisión de positrones (PET)**.
-
-    A partir de esta distribución generamos una imagen artificial
+    emisión de positrones (PET)**. A partir de esta distribución generamos una imagen artificial
     introduciendo dos efectos físicos: la **resolución espacial
     limitada**, que mezcla las señales de regiones vecinas,
     y las **fluctuaciones estadísticas de los recuentos**, que
@@ -677,12 +673,10 @@ with tab5:
     cómo estos efectos pueden influir en la cuantificación
     y en su incertidumbre.
 
-    Por tanto, esta aplicación nos permite pasar del estudio
+    En resumen, esta aplicación nos permite pasar del estudio
     del **transporte molecular** al estudio de su **medida**,
     mostrando que una distribución calculada correctamente
-    no tiene por qué poder cuantificarse sin errores.
-
-    Se trata de una **simulación didáctica inspirada en la imagen
+    no tiene por qué poder cuantificarse sin errores. Se trata de una **simulación didáctica inspirada en la imagen
     molecular, no de una adquisición ni reconstrucción PET real**.
     """)
 
