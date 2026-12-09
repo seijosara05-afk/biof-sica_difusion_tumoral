@@ -640,33 +640,52 @@ with tab4:
 # ===== 05 =====
 with tab5:
     st.header('05 — Aplicación complementaria: cuantificación mediante imagen molecular')
+    
     st.markdown(r"""
     En los experimentos anteriores hemos estudiado cómo la
-    difusión, la captación y el tamaño del esferoide determinan
-    la distribución espacial y temporal de un fármaco libre.
-    Sin embargo, hasta ahora hemos trabajado con distribuciones
-    calculadas directamente a partir del modelo matemático.
+    difusión, la captación y el tamaño del esferoide influyen
+    en la distribución espacial y temporal de un fármaco libre.
+    Hasta ahora, hemos trabajado con distribuciones calculadas
+    directamente mediante nuestro modelo de reacción-difusión.
 
-    **¿Qué ocurriría si quisiéramos cuantificar esa distribución
+    Sin embargo, **conocer la distribución física de una sustancia
+    y ser capaces de medirla correctamente son dos problemas
+    diferentes**.
+
+    **¿Qué ocurriría si intentásemos cuantificar esa distribución
     mediante una técnica de imagen?**
 
-    Para explorar esta cuestión, utilizamos una sección
-    bidimensional del esferoide obtenida con nuestro modelo
-    y simulamos algunas limitaciones físicas que pueden aparecer
-    durante una medida de imagen molecular.
+    Para responder a esta cuestión, partimos de una distribución
+    conocida, obtenida con nuestro propio modelo biofísico, y
+    estudiamos cómo las limitaciones de un sistema de imagen
+    pueden afectar a la información que obtenemos sobre ella.
 
-    Tomando como referencia conceptual la **tomografía por emisión
-    de positrones (PET)**, suponemos que la distribución calculada
-    es proporcional a una actividad radiactiva hipotética.
-    A continuación, introducimos dos efectos: la **resolución
-    espacial limitada** y las **fluctuaciones estadísticas**
-    asociadas al número de recuentos detectados.
+    Tomamos una sección
+    bidimensional del esferoide y suponemos que su concentración
+    es proporcional a una actividad radiactiva hipotética,
+    tomando como referencia conceptual la **tomografía por
+    emisión de positrones (PET)**.
 
-    El objetivo es estudiar cómo estos efectos pueden modificar
-    la señal medida y su cuantificación, incluso cuando la
-    distribución original es conocida. Destacamos que se trata de una
-    **simulación didáctica, no de una reconstrucción PET real**.
+    A partir de esta distribución generamos una imagen artificial
+    introduciendo dos efectos físicos: la **resolución espacial
+    limitada**, que mezcla las señales de regiones vecinas,
+    y las **fluctuaciones estadísticas de los recuentos**, que
+    producen variaciones aleatorias en la imagen observada.
+
+    Finalmente, comparamos la señal estimada en la imagen
+    simulada con el valor de referencia conocido, para analizar
+    cómo estos efectos pueden influir en la cuantificación
+    y en su incertidumbre.
+
+    Por tanto, esta aplicación nos permite pasar del estudio
+    del **transporte molecular** al estudio de su **medida**,
+    mostrando que una distribución calculada correctamente
+    no tiene por qué poder cuantificarse sin errores.
+
+    Se trata de una **simulación didáctica inspirada en la imagen
+    molecular, no de una adquisición ni reconstrucción PET real**.
     """)
+
 
     x1,x2,x3,x4=st.columns(4)
     with x1:
