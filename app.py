@@ -159,7 +159,7 @@ Difusión, captación, geometría y cuantificación de distribuciones.</p>
 
 tab1,tab2,tab3,tab4,tab5,tab6 = st.tabs([
     '01 · El problema', '02 · Modelo biofísico', '03 · Laboratorio',
-    '04 · Experimentos', '05 · Imagen molecular', '06 · Conclusiones'
+    '04 · Experimentos', '05 · Aplicación complementaria', '06 · Conclusiones'
 ])
 
 # ===== 01 =====
